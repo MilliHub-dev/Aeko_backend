@@ -1,0 +1,24 @@
+# Keeps the Render free instance awake. Render spins a free web service down
+# after 15 minutes without inbound traffic, so this pings /health every 10
+# minutes. /health does no database, chain or email work and sits outside the
+# rate limiter (see server.js).
+#
+# GitHub may run scheduled jobs a few minutes late under load, and it disables
+# schedules in public repos after 60 days with no repository activity.
+name: Keep backend awake
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch: {}
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Ping /health
+        run: |
+          curl --fail --silent --show-error --max-time 90 \
+            --retry 3 --retry-delay 10 --retry-all-errors \
+            https://backend.aeko.online/health
