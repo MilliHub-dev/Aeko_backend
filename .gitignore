@@ -5,8 +5,6 @@ yarn-error.log
 yarn.lock
 
 # Environment files
-.env
-.env.local
 .env.development.local
 .env.test.local
 .env.production.local
@@ -45,10 +43,8 @@ jspm_packages/
 .yarn-integrity
 
 # dotenv environment variables file
-.env
 
 # IDE files
-.vscode/
 .idea/
 *.swp
 *.swo
@@ -69,3 +65,4 @@ uploads/
 # Test files with sensitive data
 test-*.js
 *-test.js
+config.bat
